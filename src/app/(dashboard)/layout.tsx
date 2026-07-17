@@ -8,6 +8,7 @@ import { db } from '@/lib/db'
 import { DashboardClientWrapper } from './dashboard-client-wrapper'
 import { DASHBOARD_NAV_ITEMS } from '@/constants/layout'
 import type { NavItem, UserProfile } from '@/types/layout'
+import { DEMO_USER, isDemoMode } from '@/lib/demo-config'
 
 const NAV_ITEMS: NavItem[] = DASHBOARD_NAV_ITEMS.map((item) => ({ ...item }))
 
@@ -16,6 +17,27 @@ export default async function DashboardRootLayout({
 }: {
   children: React.ReactNode
 }) {
+  // In demo mode, use demo user directly
+  if (isDemoMode()) {
+    const userProfile: UserProfile = {
+      name: DEMO_USER.name,
+      email: DEMO_USER.email,
+      avatar: DEMO_USER.avatarUrl,
+      role: DEMO_USER.role,
+    }
+
+    return (
+      <DashboardClientWrapper
+        navItems={NAV_ITEMS}
+        user={userProfile}
+        initialNotifications={[]}
+        appName="LifeQuest AI"
+      >
+        {children}
+      </DashboardClientWrapper>
+    )
+  }
+
   const userId = await getCurrentUserId()
   
   if (!userId) {

@@ -1,6 +1,11 @@
 import { redirect } from 'next/navigation'
+import { isDemoMode } from '@/lib/demo-config'
 
-// Hackathon demo: redirect root directly to dashboard (no login required)
+// In demo mode, redirect to community feed
+// Otherwise redirect to dashboard
 export default function Home() {
+  if (isDemoMode()) {
+    redirect('/community')
+  }
   redirect('/dashboard')
 }

@@ -2,6 +2,8 @@
 
 import * as React from 'react'
 import Link from 'next/link'
+import { useRouter } from 'next/navigation'
+import { useEffect } from 'react'
 
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
@@ -14,6 +16,7 @@ import { Button } from '@/components/ui/button'
 import { useToast } from '@/components/ui/toast'
 import { AuthService } from '@/services/auth'
 import { useAuth } from '@/providers/auth-provider'
+import { isDemoMode } from '@/lib/demo-config'
 
 // ─── Validation Schema ────────────────────────────────────────────────────────
 
@@ -27,8 +30,16 @@ type LoginFormValues = z.infer<typeof loginSchema>
 // ─── Component ───────────────────────────────────────────────────────────────
 
 function LoginForm() {
+  const router = useRouter()
   const { toast } = useToast()
   const { login } = useAuth()
+
+  // Redirect to community in demo mode
+  useEffect(() => {
+    if (isDemoMode()) {
+      router.replace('/community')
+    }
+  }, [router])
 
   const {
     register,

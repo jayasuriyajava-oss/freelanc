@@ -1,11 +1,22 @@
 import { NextResponse } from 'next/server'
 import { getCurrentUserId } from '@/lib/auth-server'
 import { db } from '@/lib/db'
+import { DEMO_USER, isDemoMode } from '@/lib/demo-config'
 
 // GET /api/auth/me
 // Returns the current session user based on auth-token cookie
 export async function GET() {
   try {
+    // In demo mode, return demo user directly
+    if (isDemoMode()) {
+      return NextResponse.json({
+        user: {
+          ...DEMO_USER,
+          createdAt: new Date().toISOString(),
+        }
+      })
+    }
+
     const userId = await getCurrentUserId()
     if (!userId) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })

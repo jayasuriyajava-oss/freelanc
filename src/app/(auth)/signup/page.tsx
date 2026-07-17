@@ -3,6 +3,7 @@
 import * as React from 'react'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
+import { useEffect } from 'react'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import * as z from 'zod'
@@ -13,6 +14,7 @@ import { Label } from '@/components/ui/label'
 import { Button } from '@/components/ui/button'
 import { useToast } from '@/components/ui/toast'
 import { AuthService } from '@/services/auth'
+import { isDemoMode } from '@/lib/demo-config'
 
 // ─── Validation Schema ────────────────────────────────────────────────────────
 
@@ -35,6 +37,13 @@ type SignupFormValues = z.infer<typeof signupSchema>
 export default function SignupPage() {
   const router = useRouter()
   const { toast } = useToast()
+
+  // Redirect to community in demo mode
+  useEffect(() => {
+    if (isDemoMode()) {
+      router.replace('/community')
+    }
+  }, [router])
 
   const {
     register,
