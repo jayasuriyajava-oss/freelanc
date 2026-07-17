@@ -1,26 +1,195 @@
 @import "tailwindcss";
 
+/* ============================================================
+   DESIGN TOKENS — Single Source of Truth
+   All values consumed via CSS variables. No hardcoded values.
+   ============================================================ */
+
+@theme {
+  /* Colors */
+  --color-background:        var(--background);
+  --color-foreground:        var(--foreground);
+  --color-card:              var(--card);
+  --color-card-foreground:   var(--card-foreground);
+  --color-popover:           var(--popover);
+  --color-popover-foreground:var(--popover-foreground);
+  --color-primary:           var(--primary);
+  --color-primary-foreground:var(--primary-foreground);
+  --color-secondary:         var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted:             var(--muted);
+  --color-muted-foreground:  var(--muted-foreground);
+  --color-accent:            var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive:       var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-success:           var(--success);
+  --color-success-foreground:var(--success-foreground);
+  --color-warning:           var(--warning);
+  --color-warning-foreground:var(--warning-foreground);
+  --color-border:            var(--border);
+  --color-input:             var(--input);
+  --color-ring:              var(--ring);
+
+  /* Radius */
+  --radius-xs:  0.25rem;
+  --radius-sm:  0.375rem;
+  --radius-md:  0.5rem;
+  --radius-lg:  0.75rem;
+  --radius-xl:  1rem;
+  --radius-2xl: 1.5rem;
+  --radius-full:9999px;
+
+  /* Typography */
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+
+  /* Font Sizes */
+  --text-xs:   0.75rem;
+  --text-sm:   0.875rem;
+  --text-base: 1rem;
+  --text-lg:   1.125rem;
+  --text-xl:   1.25rem;
+  --text-2xl:  1.5rem;
+  --text-3xl:  1.875rem;
+  --text-4xl:  2.25rem;
+
+  /* Spacing */
+  --spacing-px:  1px;
+  --spacing-0:   0;
+  --spacing-1:   0.25rem;
+  --spacing-2:   0.5rem;
+  --spacing-3:   0.75rem;
+  --spacing-4:   1rem;
+  --spacing-5:   1.25rem;
+  --spacing-6:   1.5rem;
+  --spacing-8:   2rem;
+  --spacing-10:  2.5rem;
+  --spacing-12:  3rem;
+  --spacing-16:  4rem;
+
+  /* Z-Index */
+  --z-base:    0;
+  --z-raised:  10;
+  --z-dropdown:1000;
+  --z-sticky:  1100;
+  --z-overlay: 1200;
+  --z-modal:   1300;
+  --z-toast:   1400;
+  --z-tooltip: 1500;
+
+  /* Animation */
+  --duration-fast:   150ms;
+  --duration-normal: 200ms;
+  --duration-slow:   300ms;
+  --duration-slower: 500ms;
+  --ease-default:    cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-spring:     cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-out:        cubic-bezier(0, 0, 0.2, 1);
+}
+
+/* ============================================================
+   LIGHT MODE SEMANTIC VARIABLES
+   ============================================================ */
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background:             #ffffff;
+  --foreground:             #09090b;
+  --card:                   #ffffff;
+  --card-foreground:        #09090b;
+  --popover:                #ffffff;
+  --popover-foreground:     #09090b;
+  --primary:                #18181b;
+  --primary-foreground:     #fafafa;
+  --secondary:              #f4f4f5;
+  --secondary-foreground:   #18181b;
+  --muted:                  #f4f4f5;
+  --muted-foreground:       #71717a;
+  --accent:                 #f4f4f5;
+  --accent-foreground:      #18181b;
+  --destructive:            #ef4444;
+  --destructive-foreground: #fafafa;
+  --success:                #22c55e;
+  --success-foreground:     #fafafa;
+  --warning:                #f59e0b;
+  --warning-foreground:     #1c1917;
+  --border:                 #e4e4e7;
+  --input:                  #e4e4e7;
+  --ring:                   #18181b;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+/* ============================================================
+   DARK MODE SEMANTIC VARIABLES
+   ============================================================ */
+
+.dark {
+  --background:             #09090b;
+  --foreground:             #fafafa;
+  --card:                   #09090b;
+  --card-foreground:        #fafafa;
+  --popover:                #09090b;
+  --popover-foreground:     #fafafa;
+  --primary:                #fafafa;
+  --primary-foreground:     #18181b;
+  --secondary:              #27272a;
+  --secondary-foreground:   #fafafa;
+  --muted:                  #27272a;
+  --muted-foreground:       #a1a1aa;
+  --accent:                 #27272a;
+  --accent-foreground:      #fafafa;
+  --destructive:            #7f1d1d;
+  --destructive-foreground: #fafafa;
+  --success:                #14532d;
+  --success-foreground:     #fafafa;
+  --warning:                #78350f;
+  --warning-foreground:     #fafafa;
+  --border:                 #27272a;
+  --input:                  #27272a;
+  --ring:                   #d4d4d8;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* ============================================================
+   BASE STYLES
+   ============================================================ */
+
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+    border-color: var(--border);
   }
-}
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  html {
+    font-size: 16px;
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Focus visible ring — accessibility */
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+    border-radius: var(--radius-sm);
+  }
+
+  /* Reduced motion */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
 }
