@@ -5,6 +5,7 @@ import { db } from '@/lib/db'
 import { CommunityPageClient } from '@/components/community/community-page-client'
 import type { UserProfile } from '@/types/layout'
 import type { FeedTab } from '@/types/community'
+import { DEMO_USER, isDemoMode } from '@/lib/demo-config'
 
 export const metadata: Metadata = {
   title: 'Community | LifeQuest AI',
@@ -22,6 +23,29 @@ export default async function CommunityPage({ searchParams }: CommunityPageProps
   const activeTab = (resolvedParams.tab as FeedTab) || 'latest'
   const category = resolvedParams.category || null
   const search = resolvedParams.search || null
+
+  // In demo mode, use demo user and mock data
+  if (isDemoMode()) {
+    const userProfile: UserProfile = {
+      name: DEMO_USER.name,
+      email: DEMO_USER.email,
+      avatar: DEMO_USER.avatarUrl,
+      role: DEMO_USER.role,
+    }
+
+    return (
+      <CommunityPageClient
+        userId={DEMO_USER.id}
+        userProfile={userProfile}
+        activeTab={activeTab}
+        category={category}
+        search={search}
+        trendingTags={[]}
+        activeMembers={[]}
+        totalPosts={0}
+      />
+    )
+  }
 
   const userId = await getCurrentUserId()
   let userProfile: UserProfile | undefined
