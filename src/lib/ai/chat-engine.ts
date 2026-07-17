@@ -2,7 +2,15 @@ import { streamText } from 'ai'
 import { getModel } from './providers'
 import { aiTools } from './tools'
 import { PromptEngine } from './prompt-engine'
-import { User } from '@prisma/client'
+
+interface User {
+  id?: string
+  name?: string | null
+  email?: string
+  role?: string
+  level?: number
+  xp?: number
+}
 
 interface ChatEngineOptions {
   messages: any[]

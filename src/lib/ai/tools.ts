@@ -1,7 +1,23 @@
 import { tool } from 'ai'
 import { z } from 'zod'
-import { taskService } from '@/services/task.service'
-import { workspaceService } from '@/services/workspace.service'
+
+// Lazy load services to prevent build-time database initialization
+let taskService: any = null
+let workspaceService: any = null
+
+function getTaskService() {
+  if (!taskService) {
+    taskService = require('@/services/task.service').taskService
+  }
+  return taskService
+}
+
+function getWorkspaceService() {
+  if (!workspaceService) {
+    workspaceService = require('@/services/workspace.service').workspaceService
+  }
+  return workspaceService
+}
 
 /**
  * AI Tool definitions
@@ -15,7 +31,8 @@ export const aiTools = {
     }),
     execute: async ({ workspaceId, limit }) => {
       try {
-        const tasks = await taskService.getTasksByWorkspace(workspaceId, 0, limit)
+        const service = getTaskService()
+        const tasks = await service.getTasksByWorkspace(workspaceId, 0, limit)
         return { success: true, tasks }
       } catch (e: any) {
         return { success: false, error: e.message }
@@ -33,7 +50,8 @@ export const aiTools = {
     }),
     execute: async (data) => {
       try {
-        const task = await taskService.createTask(data)
+        const service = getTaskService()
+        const task = await service.createTask(data)
         return { success: true, task }
       } catch (e: any) {
         return { success: false, error: e.message }
