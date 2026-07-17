@@ -5,7 +5,7 @@ import { userService } from '@/services/user.service'
 import { AppError } from '@/lib/errors'
 import { logger } from '@/lib/logger'
 import type { ApiResponse, PaginatedData } from '@/types/api'
-import type { User, Prisma } from '@prisma/client'
+import type { Prisma } from '@prisma/client'
 
 /**
  * Utility to wrap service calls in standard API responses and handle errors
@@ -31,11 +31,11 @@ async function handleAction<T>(action: () => Promise<T>): Promise<ApiResponse<T>
 
 // ─── Actions ──────────────────────────────────────────────────────────────────
 
-export async function getUserProfile(id: string): Promise<ApiResponse<User>> {
+export async function getUserProfile(id: string): Promise<ApiResponse<any>> {
   return handleAction(() => userService.getUserProfile(id))
 }
 
-export async function createUser(data: Prisma.UserCreateInput): Promise<ApiResponse<User>> {
+export async function createUser(data: Prisma.UserCreateInput): Promise<ApiResponse<any>> {
   return handleAction(async () => {
     const user = await userService.createUser(data)
     revalidatePath('/dashboard/users') // Invalidate cached views of user list
@@ -54,6 +54,6 @@ export async function getUsersList(
   page: number,
   limit: number,
   search?: string
-): Promise<ApiResponse<PaginatedData<User>>> {
+): Promise<ApiResponse<PaginatedData<any>>> {
   return handleAction(() => userService.getPaginatedUsers(page, limit, search))
 }
