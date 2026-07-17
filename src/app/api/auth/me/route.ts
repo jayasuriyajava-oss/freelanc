@@ -34,8 +34,12 @@ export async function GET() {
         createdAt: user.createdAt.toISOString(),
       }
     })
-  } catch (error) {
+  } catch (error: any) {
     console.error('[GET /api/auth/me]', error)
+    // Handle database not configured error
+    if (error.message?.includes('DATABASE_URL')) {
+      return NextResponse.json({ error: 'Database not configured' }, { status: 503 })
+    }
     return NextResponse.json({ error: 'Internal server error' }, { status: 500 })
   }
 }

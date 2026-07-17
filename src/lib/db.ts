@@ -26,16 +26,12 @@ function getDb() {
 }
 
 // Export db as a proxy that lazily initializes the client
-// and returns null during build when DATABASE_URL is not available
+// and throws a descriptive error when DATABASE_URL is not available at runtime
 export const db = new Proxy({} as PrismaClient, {
   get(_target, prop) {
     const client = getDb()
     if (!client) {
-      // Return a no-op function for method calls during build
-      if (typeof prop === 'string' && prop.startsWith('$')) {
-        return () => Promise.resolve(null)
-      }
-      return undefined
+      throw new Error('DATABASE_URL environment variable is not set. Please configure your database connection.')
     }
     return client[prop as keyof PrismaClient]
   },
